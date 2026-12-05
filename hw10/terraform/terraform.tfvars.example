@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars and edit if your names differ. (terraform.tfvars is git-ignored.)
+project_id    = "cedar-pottery-508921-u1"
+region        = "us-central1"
+web_zones     = { a = "us-central1-a", b = "us-central1-b" }
+listener_zone = "us-central1-c"
+pages_bucket  = "cedar-pottery-508921-u1-pages"
+repo_url      = "https://github.com/Avaneesh-Moorthy/cloud-hw10.git"

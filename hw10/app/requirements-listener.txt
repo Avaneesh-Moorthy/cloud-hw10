@@ -1,0 +1,3 @@
+# forbidden-country listener (hw10-listener), Python 3.12 (Ubuntu 24.04)
+google-cloud-pubsub==2.44.0
+google-cloud-storage==3.17.2
