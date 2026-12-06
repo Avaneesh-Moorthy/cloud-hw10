@@ -1,14 +1,17 @@
 #!/bin/bash
 # HW10 deploy.sh - create everything with Terraform, then wait until BOTH backends are healthy.
-#   cd hw10/scripts && bash deploy.sh          (Cloud Shell; Terraform is preinstalled there)
+#   cd hw10/scripts && bash deploy.sh          (Cloud Shell; installs Terraform to ~/bin if it is missing)
 set -euo pipefail
 source "$(dirname "$0")/common.sh"
 gcloud config set project "$PROJECT_ID" >/dev/null 2>&1
 
-echo "==> terraform version"; terraform version | head -1
+echo "==> Terraform"
+terraform version 2>/dev/null | grep -q '^Terraform v' || bash "$HERE/install_terraform.sh"
+terraform version | head -1
 echo "==> terraform init";      terraform -chdir="$TF_DIR" init -input=false
 echo "==> terraform validate";  terraform -chdir="$TF_DIR" validate
-echo "==> terraform plan";      terraform -chdir="$TF_DIR" plan -input=false -out=hw10.tfplan | tail -n 25
+echo "==> terraform plan";      terraform -chdir="$TF_DIR" plan -input=false -out=hw10.tfplan > /tmp/hw10_plan.txt
+tail -n 25 /tmp/hw10_plan.txt
 echo "==> terraform apply (Cloud SQL takes ~10 min, then the VMs)"
 terraform -chdir="$TF_DIR" apply -input=false hw10.tfplan
 terraform -chdir="$TF_DIR" output
